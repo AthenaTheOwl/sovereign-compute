@@ -91,8 +91,7 @@ def test_format_show_weakest_is_lowest_feasibility_program() -> None:
 
 def test_format_show_most_common_binding_constraint_tally() -> None:
     out = format_show("2026q2")
-    # binding constraints in fixture: talent x2, silicon x1, water x2; max picks talent (first)
-    assert "most common binding constraint : talent (2 of 5 programs)" in out
+    assert "most common binding constraints : talent, water (2 of 5 programs each)" in out
 
 
 def test_feasibility_ratio_equals_projected_over_announced() -> None:
@@ -125,3 +124,9 @@ def test_render_report_ratio_column_matches_rows(tmp_path) -> None:
         )
         assert line in text
 
+
+def test_water_sensitivity_reaches_next_cap_only_for_water_limited_programs() -> None:
+    out = format_show("2026q2", relax_axis="water")
+    assert "sc-saudi-humain: 1.60 -> 2.00 GW (+0.40 GW)" in out
+    assert "sc-uae-g42: 1.90 -> 2.30 GW (+0.40 GW)" in out
+    assert "sc-indiaai: 0.80 -> 0.80 GW (+0.00 GW)" in out

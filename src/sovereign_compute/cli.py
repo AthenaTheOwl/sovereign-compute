@@ -6,18 +6,20 @@ from pathlib import Path
 
 from .loader import load_programs
 from .report import render_report, write_jsonl
-from .scorecard import build_scorecard
+from .scorecard import AXES, binding_summary, build_scorecard, relaxed_axis_capacity
 from .validation import read_jsonl, validate_scorecard
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def format_show(quarter: str) -> str:
+def format_show(quarter: str, relax_axis: str | None = None) -> str:
     """Read the committed scorecard JSONL and render a ranked, readable summary."""
     path = ROOT / "data" / "scorecards" / f"{quarter}.jsonl"
     if not path.is_file():
         return f"no scorecard found for {quarter}; run: sovereign-compute scorecard"
     rows = read_jsonl(path)
+    if not rows:
+        return f"empty scorecard for {quarter}"
     rows.sort(key=lambda row: row["feasibility_ratio"], reverse=True)
 
     total_announced = sum(row["announced_gw"] for row in rows)
@@ -42,11 +44,6 @@ def format_show(quarter: str) -> str:
         )
 
     worst = min(rows, key=lambda row: row["feasibility_ratio"])
-    constraints: dict[str, int] = {}
-    for row in rows:
-        constraints[row["binding_constraint"]] = constraints.get(row["binding_constraint"], 0) + 1
-    top_constraint = max(constraints.items(), key=lambda item: item[1])
-
     lines.extend(
         [
             "",
@@ -58,10 +55,17 @@ def format_show(quarter: str) -> str:
             f"weakest program : {worst['country']}: {worst['program_name']} "
             f"({worst['feasibility_ratio'] * 100:.0f}% of announced is feasible, "
             f"binding on {worst['binding_constraint']})",
-            f"most common binding constraint : {top_constraint[0]} "
-            f"({top_constraint[1]} of {len(rows)} programs)",
+            f"most common binding constraints : {binding_summary(rows)}",
         ]
     )
+    if relax_axis:
+        lines.extend(["", f"Scenario: raise each program's {relax_axis} cap to announced GW.",
+                      "Other fixture caps stay fixed. Each program is evaluated independently."])
+        for row in rows:
+            baseline = row["projected_real_gw"]
+            scenario = relaxed_axis_capacity(row, relax_axis)
+            lines.append(f"  {row['program_id']}: {baseline:.2f} -> {scenario:.2f} GW "
+                         f"({scenario - baseline:+.2f} GW)")
     return "\n".join(lines)
 
 
@@ -87,6 +91,7 @@ def main(argv: list[str] | None = None) -> int:
     scorecard.add_argument("--quarter", default="2026q2")
     show = sub.add_parser("show", help="print the committed scorecard as a ranked summary")
     show.add_argument("--quarter", default="2026q2")
+    show.add_argument("--relax-axis", choices=AXES, help="raise one cap to announced GW in each fixture program")
     sub.add_parser("validate")
     args = parser.parse_args(argv)
     if args.command == "scorecard":
@@ -95,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command in (None, "show"):
         quarter = getattr(args, "quarter", "2026q2")
-        print(format_show(quarter))
+        print(format_show(quarter, getattr(args, "relax_axis", None)))
         return 0
     validate_all()
     print("valid: scorecards")

@@ -1,8 +1,9 @@
 # sovereign-compute
 
-Five governments announced 15.3 gigawatts of sovereign AI capacity. Run the numbers
-against silicon, power, water, and talent and 9.4 of those gigawatts vanish — 61% of
-the headline lives on a press release, not a wire.
+The five programs in the 2026Q2 fixture total 15.3 GW announced and 5.9 GW
+under the model's silicon, power, water and talent caps. How much would better
+water availability buy Saudi HUMAIN? Raising its water cap from 1.6 to the full
+6 GW announced adds 0.4 GW. At that point the fixture's 2 GW talent cap binds.
 
 ## What it does
 
@@ -17,8 +18,7 @@ capacity against four binding inputs — silicon, power, water, talent — and p
 real gigawatts left over plus the one constraint that kills the rest. The UAE's G42
 program loses 3.1 GW to water. Saudi HUMAIN loses 4.4 the same way, down to 27% of
 what it announced. The UK and EU don't run out of grid or chips; they run out of
-people. The program-shape data model and the cross-country comparison are the work
-here. The per-axis numbers come from the sibling repos.
+people. The four per-axis caps are screening assumptions stored in the program fixtures.
 
 ## try it
 
@@ -43,12 +43,13 @@ projected real capacity       : 5.90 GW
 phantom GW (announced - real) : 9.40 GW (61% of announced)
 
 weakest program : Saudi Arabia: HUMAIN sovereign AI buildout (27% of announced is feasible, binding on water)
-most common binding constraint : talent (2 of 5 programs)
+most common binding constraints : talent, water (2 of 5 programs each)
 ```
 
-The phantom-GW line is the point: across five announced national build-outs,
-61% of the headline gigawatts disappear once silicon, power, water, and talent
-limits are applied, and the table shows which constraint binds each program.
+Run `python -m sovereign_compute show --relax-axis water` to compare each
+program's baseline with the same program at full announced water capacity.
+Saudi HUMAIN moves from 1.60 to 2.00 GW. IndiaAI stays at 0.80 GW because
+its silicon cap still binds. Choose silicon, power, water or talent.
 
 The 5.90 GW "projected real capacity" adds up each program's standalone
 binding-axis minimum. Programs that draw on the same scarce supply can't all claim

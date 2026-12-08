@@ -16,6 +16,8 @@ from pathlib import Path
 
 import streamlit as st
 
+from src.sovereign_compute.scorecard import AXES, binding_summary, relaxed_axis_capacity
+
 REPO = Path(__file__).resolve().parent
 SCORECARDS = REPO / "data" / "scorecards"
 
@@ -98,19 +100,27 @@ st.dataframe(
 )
 
 worst = min(rows, key=lambda r: r.get("feasibility_ratio", 1))
-constraint_counts: dict[str, int] = {}
-for r in rows:
-    key = r.get("binding_constraint", "?")
-    constraint_counts[key] = constraint_counts.get(key, 0) + 1
-top_constraint = max(constraint_counts.items(), key=lambda kv: kv[1])
-
 st.info(
     f"**{phantom_pct:.0f}% of announced gigawatts are phantom** across {len(rows)} programs. "
     f"weakest: {worst.get('country')}: {worst.get('program_name')} — only "
     f"{worst.get('feasibility_ratio', 0) * 100:.0f}% feasible, binding on "
     f"{worst.get('binding_constraint')}. most common binding constraint: "
-    f"{top_constraint[0]} ({top_constraint[1]} of {len(rows)} programs)."
+    f"{binding_summary(rows)}."
 )
+
+with st.expander("How much would lifting one constraint change?"):
+    axis = st.selectbox("Raise one cap to announced GW", AXES)
+    st.caption("Other fixture caps stay fixed. Each program is evaluated independently.")
+    outcomes = []
+    for row in shown:
+        scenario = relaxed_axis_capacity(row, axis)
+        outcomes.append({
+            "program": row["program_name"],
+            "baseline GW": row["projected_real_gw"],
+            "scenario GW": scenario,
+            "change GW": round(scenario - row["projected_real_gw"], 3),
+        })
+    st.dataframe(outcomes, use_container_width=True, hide_index=True)
 
 with st.expander("per-axis detail (silicon / power / water / talent)"):
     program_names = [f"{r.get('country')}: {r.get('program_name')}" for r in shown]

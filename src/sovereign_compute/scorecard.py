@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from collections import Counter
+from typing import Any
+
 from .models import AxisResult, ProgramSpec, ScorecardRow
 
 
@@ -57,3 +60,22 @@ def build_scorecard(programs: list[ProgramSpec]) -> list[ScorecardRow]:
         reverse=True,
     )
 
+
+AXES = ("silicon", "power", "water", "talent")
+
+
+def binding_summary(rows: list[dict[str, Any]]) -> str:
+    counts = Counter(row["binding_constraint"] for row in rows)
+    largest = max(counts.values())
+    leaders = sorted(axis for axis, count in counts.items() if count == largest)
+    each = " each" if len(leaders) > 1 else ""
+    return f"{', '.join(leaders)} ({largest} of {len(rows)} programs{each})"
+
+
+def relaxed_axis_capacity(row: dict[str, Any], axis: str) -> float:
+    """Raise one cap to announced GW and hold all other fixture caps fixed."""
+    caps = {item["axis"]: item["projected_real_gw"] for item in row["axis_results"]}
+    if axis not in AXES or set(caps) != set(AXES):
+        raise ValueError("a sensitivity comparison requires all four named axes")
+    caps[axis] = row["announced_gw"]
+    return min(caps.values())
