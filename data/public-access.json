@@ -1,0 +1,23 @@
+{
+  "reviewed_on": "2026-12-08",
+  "records": [
+    {
+      "program": "IndiaAI Compute",
+      "finding": "On July 29, the ministry told Parliament that 237 users had received approval for about 9.318 million subsidised GPU-hours. The government separately reported more than 45,000 GPUs in the shared pool as of June.",
+      "limit": "The first figure counts hours authorised, the second counts devices. Neither gives metered GPU usage or the grid draw of IndiaAI facilities.",
+      "sources": [
+        {"label": "July 29 parliamentary answer (question 1812)", "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1812_81bZkR.pdf#page=1"},
+        {"label": "August 13 government backgrounder", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2298788&lang=1&reg=3"}
+      ]
+    },
+    {
+      "program": "UK AI Research Resource (AIRR)",
+      "finding": "The baseline evaluation published November 26 records a one-million GPU-hour award on Bristol's Isambard-AI for the Nightingale-AI project. That is one named allocation at one machine.",
+      "limit": "The award does not establish how many hours the project used. AIRR serves research users on Dawn and Isambard-AI. The Q2 scenario below models a separate UK AI Safety Institute reserve.",
+      "sources": [
+        {"label": "Government release and scope of evaluation", "url": "https://www.gov.uk/government/publications/baseline-evaluation-of-the-ai-research-resource-airr"},
+        {"label": "Evaluation, section 9.3.2", "url": "https://assets.publishing.service.gov.uk/media/6b08439644b16eb36a9dbfd3/baseline_evaluation_of_the_ai_research_resource.pdf#page=65"}
+      ]
+    }
+  ]
+}

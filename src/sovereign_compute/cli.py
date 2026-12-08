@@ -12,6 +12,10 @@ from .validation import read_jsonl, validate_scorecard
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def load_access_records() -> dict:
+    return json.loads((ROOT / "data" / "public-access.json").read_text(encoding="utf-8"))
+
+
 def format_show(quarter: str, relax_axis: str | None = None) -> str:
     """Read the committed scorecard JSONL and render a ranked, readable summary."""
     path = ROOT / "data" / "scorecards" / f"{quarter}.jsonl"
@@ -90,7 +94,7 @@ def main(argv: list[str] | None = None) -> int:
     scorecard = sub.add_parser("scorecard")
     scorecard.add_argument("--quarter", default="2026q2")
     show = sub.add_parser("show", help="print the committed scorecard as a ranked summary")
-    show.add_argument("--quarter", default="2026q2")
+    show.add_argument("--quarter", help="show only the selected quarterly scenario")
     show.add_argument("--relax-axis", choices=AXES, help="raise one cap to announced GW in each fixture program")
     sub.add_parser("validate")
     args = parser.parse_args(argv)
@@ -99,8 +103,17 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({key: value.relative_to(ROOT).as_posix() for key, value in paths.items()}, sort_keys=True))
         return 0
     if args.command in (None, "show"):
-        quarter = getattr(args, "quarter", "2026q2")
-        print(format_show(quarter, getattr(args, "relax_axis", None)))
+        quarter = getattr(args, "quarter", None)
+        relax_axis = getattr(args, "relax_axis", None)
+        if not quarter and not relax_axis:
+            access = load_access_records()
+            print(f"Public compute access | reviewed {access['reviewed_on']}")
+            for record in access["records"]:
+                print(f"\n{record['program']}\n{record['finding']}\n{record['limit']}")
+                for source in record["sources"]:
+                    print(f"{source['label']}: {source['url']}")
+            print("\nIllustrative quarterly scenario")
+        print(format_show(quarter or "2026q2", relax_axis))
         return 0
     validate_all()
     print("valid: scorecards")

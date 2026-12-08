@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 
 import streamlit as st
+from src.sovereign_compute.cli import load_access_records
 
 from src.sovereign_compute.scorecard import AXES, binding_summary, relaxed_axis_capacity
 
@@ -37,10 +38,13 @@ def load_rows() -> tuple[list[dict], str]:
 
 st.set_page_config(page_title="sovereign-compute — feasibility scorecard", layout="wide")
 st.title("sovereign-compute")
-st.caption(
-    "how much announced sovereign AI compute is actually feasible once silicon, "
-    "power, water, and talent limits are applied — and which constraint binds each program."
-)
+access = load_access_records()
+st.subheader(f"Public compute access · reviewed {access['reviewed_on']}")
+for record in access["records"]:
+    st.markdown(f"**{record['program']}**")
+    st.write(record["finding"])
+    st.caption(record["limit"])
+    st.markdown(" · ".join(f"[{s['label']}]({s['url']})" for s in record["sources"]))
 
 rows, quarter = load_rows()
 if not rows:
@@ -49,7 +53,8 @@ if not rows:
 
 rows.sort(key=lambda r: r.get("feasibility_ratio", 0), reverse=True)
 
-st.subheader(f"national AI compute programs — {quarter}")
+st.subheader(f"Illustrative national capacity scenarios — {quarter}")
+st.caption("The model applies assumed silicon, power, water and talent limits to each program independently.")
 
 total_announced = sum(r.get("announced_gw", 0) for r in rows)
 total_projected = sum(r.get("projected_real_gw", 0) for r in rows)
