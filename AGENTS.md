@@ -1,4 +1,4 @@
-# AGENTS.md — sovereign-compute
+# AGENTS.md: sovereign-compute
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in
 this repo. Same conventions as the rest of the AthenaTheOwl

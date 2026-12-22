@@ -16,7 +16,7 @@ have. The announcements compete for the same scarce parts, and nobody has put th
 programs in one table to see whose number survives contact with the supply chain.
 
 sovereign-compute is that table. It takes a national program, scores its announced
-capacity against four binding inputs — silicon, power, water, talent — and prints the
+capacity against four binding inputs (silicon, power, water, talent) and prints the
 real gigawatts left over plus the one constraint that kills the rest. The UAE's G42
 program loses 3.1 GW to water. Saudi HUMAIN loses 4.4 the same way, down to 27% of
 what it announced. The UK and EU don't run out of grid or chips; they run out of
@@ -61,7 +61,7 @@ it at once, so the total buildable at the same time may be lower. See the
 
 An interactive Streamlit page wrapping the same `show` result: ranked programs, the
 phantom-GW headline, and per-axis detail. It reads the committed
-`data/scorecards/2026q2.jsonl` directly — no network, no secrets.
+`data/scorecards/2026q2.jsonl` directly, with no network, no secrets.
 
 local:
 
@@ -80,13 +80,13 @@ deploy on Streamlit Community Cloud -> New app -> repo
 sovereign-compute sits on top of the per-axis models. It pulls their numbers and adds
 the program shape and the country-by-country comparison.
 
-- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon) — the power axis:
+- [grid-silicon](https://github.com/AthenaTheOwl/grid-silicon): the power axis:
   announced-vs-energized megawatts on the actual grid.
-- [wafer-to-watt](https://github.com/AthenaTheOwl/wafer-to-watt) — the silicon axis:
+- [wafer-to-watt](https://github.com/AthenaTheOwl/wafer-to-watt): the silicon axis:
   how many of the announced chips the packaging line can actually deliver.
-- [interconnect-alpha](https://github.com/AthenaTheOwl/interconnect-alpha) — queue
+- [interconnect-alpha](https://github.com/AthenaTheOwl/interconnect-alpha): queue
   survival: the odds a queued project ever reaches commercial operation.
-- [robust-siting-lab](https://github.com/AthenaTheOwl/robust-siting-lab) — the
+- [robust-siting-lab](https://github.com/AthenaTheOwl/robust-siting-lab): the
   optimization layer for where the capacity should actually go.
 
 ## How to run
