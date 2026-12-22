@@ -1,8 +1,8 @@
-# Spec 0001 — Foundation tasks
+# Spec 0001: Foundation tasks
 
 Ordered task list for the first 2-3 PRs after the scaffold.
 
-## PR 1 — package skeleton plus program schema
+## PR 1: package skeleton plus program schema
 
 - [ ] Add `pyproject.toml` declaring `sovereign-compute` and CLI.
 - [ ] Add `src/sovereign_compute/__init__.py` with `__version__`.
@@ -16,7 +16,7 @@ Ordered task list for the first 2-3 PRs after the scaffold.
 - [ ] Add `tests/test_program_loader.py`.
 - [ ] Add `decisions/DEC-SC-001-axis-rubric.md`.
 
-## PR 2 — silicon and power axes plus aggregator
+## PR 2: silicon and power axes plus aggregator
 
 - [ ] Add `schemas/feasibility_result.schema.json`.
 - [ ] Add `schemas/scorecard.schema.json`.
@@ -31,7 +31,7 @@ Ordered task list for the first 2-3 PRs after the scaffold.
 - [ ] Add `scripts/voice_lint.py`.
 - [ ] Add `scripts/validate_schemas.py`.
 
-## PR 3 — water and talent axes, full report, gates
+## PR 3: water and talent axes, full report, gates
 
 - [ ] Add `programs/indiaai.yaml`, `programs/uk-aisi.yaml`.
 - [ ] Add `data/water_basin_by_site.json`,

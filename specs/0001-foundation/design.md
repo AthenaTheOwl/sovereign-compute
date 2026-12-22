@@ -1,4 +1,4 @@
-# Spec 0001 — Foundation design
+# Spec 0001: Foundation design
 
 ## Shape
 
@@ -10,8 +10,8 @@ files in, scorecard markdown plus JSON sidecar out.
 
 ### Program loader (`src/sovereign_compute/program/`)
 
-- `schema.py` — dataclass for `ProgramSpec`.
-- `loader.py` — `load_programs(dir)` reads every YAML under
+- `schema.py`: dataclass for `ProgramSpec`.
+- `loader.py`: `load_programs(dir)` reads every YAML under
   `programs/`, validates each against `schemas/program.schema.json`,
   returns a list of `ProgramSpec`.
 
@@ -20,25 +20,25 @@ files in, scorecard markdown plus JSON sidecar out.
 Each axis is one module exposing `evaluate(program, input_data) ->
 FeasibilityResult`. Pure function, no IO.
 
-- `silicon.py` — given announced accelerator count and the global
+- `silicon.py`: given announced accelerator count and the global
   CoWoS / HBM allocation table, compute the program's plausibly
   allocated share. Returns a projected-deliverable accelerator count
   converted to GW via a per-accelerator GW divisor.
-- `power.py` — given announced sites and the country's grid
+- `power.py`: given announced sites and the country's grid
   capacity-build forecast, compute deliverable GW by the announced
   horizon year.
-- `water.py` — given site geographies and water-rights / scarcity
+- `water.py`: given site geographies and water-rights / scarcity
   data per geography, compute the GW supportable by cooling water.
-- `talent.py` — given announced site count and the country's
+- `talent.py`: given announced site count and the country's
   qualified-FTE (data-center engineering, ML platform) supply
   forecast, compute the GW supportable by FTE.
 
 ### Aggregator (`src/sovereign_compute/scorecard/`)
 
-- `aggregate.py` — given four `FeasibilityResult` per program,
+- `aggregate.py`: given four `FeasibilityResult` per program,
   computes `projected_real_gw = min(...)` and selects the binding
   axis.
-- `binding_constraint.py` — finds the lowest axis; flags
+- `binding_constraint.py`: finds the lowest axis; flags
   `multiple_binding` when two or more axes are within 5% of the
   minimum.
 
@@ -46,8 +46,8 @@ FeasibilityResult`. Pure function, no IO.
 
 Reads scorecard JSON, writes:
 
-- `reports/<year>-Q<n>-scorecard.md` — narrative + ranked table.
-- `reports/<year>-Q<n>-scorecard.json` — machine-readable sidecar.
+- `reports/<year>-Q<n>-scorecard.md`: narrative + ranked table.
+- `reports/<year>-Q<n>-scorecard.json`: machine-readable sidecar.
 
 ### Sanity bounds (`eval/sanity_bounds.py`)
 
@@ -82,13 +82,13 @@ Scorecard
 
 ## Input data files
 
-- `data/silicon_allocations_2026q2.json` — per-vendor CoWoS / HBM
+- `data/silicon_allocations_2026q2.json`: per-vendor CoWoS / HBM
   share, with `source_url` on each entry.
-- `data/grid_capacity_by_country.json` — per-country
+- `data/grid_capacity_by_country.json`: per-country
   capacity-build forecasts.
-- `data/water_basin_by_site.json` — per-announced-site water-basin
+- `data/water_basin_by_site.json`: per-announced-site water-basin
   status.
-- `data/fte_supply_by_country.json` — per-country qualified-FTE
+- `data/fte_supply_by_country.json`: per-country qualified-FTE
   forecast.
 
 ## Out of scope for spec 0001
