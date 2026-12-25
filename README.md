@@ -1,6 +1,6 @@
 # sovereign-compute
 
-India approved about 9.318 million subsidised GPU-hours for 237 users. A UK evaluation records a one-million GPU-hour allocation for a single project at Bristol. The default report shows what governments have awarded, who can use it and what the records establish about consumption. [India's parliamentary answer](https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1812_81bZkR.pdf#page=1) · [UK AIRR evaluation](https://assets.publishing.service.gov.uk/media/6b08439644b16eb36a9dbfd3/baseline_evaluation_of_the_ai_research_resource.pdf#page=65)
+India's ministry told Parliament in July that 237 users had approval for about 9.318 million subsidised GPU-hours. Its [December 22 year-end review](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353332) gives a much larger total for the same number of users and does not explain the gap, so check both before you quote either. A UK evaluation records a one-million GPU-hour allocation for a single project at Bristol. The default report shows what governments have awarded, who can use it and what the records establish about consumption. [India's parliamentary answer](https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU1812_81bZkR.pdf#page=1) · [UK AIRR evaluation](https://assets.publishing.service.gov.uk/media/6b08439644b16eb36a9dbfd3/baseline_evaluation_of_the_ai_research_resource.pdf#page=65)
 
 The five programs in the separate 2026Q2 fixture total 15.3 GW announced and 5.9 GW
 under the model's silicon, power, water and talent caps. How much would better
@@ -24,7 +24,7 @@ people. The four per-axis caps are screening assumptions stored in the program f
 
 ## try it
 
-With no arguments, the report opens with the public access records reviewed on December 8. Select a quarter to read the committed scenario on its own:
+With no arguments, the report opens with the public access records reviewed on December 25. Select a quarter to read the committed scenario on its own:
 
 ```
 $ python -m sovereign_compute show --quarter 2026q2
